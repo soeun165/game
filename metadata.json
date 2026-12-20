@@ -1,0 +1,6 @@
+{
+  "name": "한국어로 살아남기! (Korean Quest)",
+  "description": "귀여운 2D 픽셀 아트 캐릭터와 한국을 탐험하며 퀴즈로 부활하고 오답노트·복습 던전으로 한국어 실력을 키우는 게임 기반 학습 웹 애플리케이션",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

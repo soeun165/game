@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --kq-sky: #a8d8ff;
+  --kq-sky-deep: #6bb5f2;
+  --kq-cream: #fff8e7;
+  --kq-cream-soft: #fffdf6;
+  --kq-peach: #ffb5b5;
+  --kq-coral: #ff7f7f;
+  --kq-mint: #a8e6cf;
+  --kq-mint-deep: #38a178;
+  --kq-butter: #ffe58a;
+  --kq-gold: #f5b935;
+  --kq-lavender: #c8b6ff;
+  --kq-lavender-deep: #7a5fd6;
+  --kq-navy: #30304a;
+  --kq-navy-muted: #5c5c7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--kq-sky);
+  color: var(--kq-navy);
+  font-family: "Noto Sans KR", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-game {
+  font-family: "Jua", "Noto Sans KR", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-pixel-en {
+  font-family: "Silkscreen", "Jua", monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Crisp retro pixel card & button primitives */
+.pixel-box {
+  background-color: var(--kq-cream);
+  border: 3px solid var(--kq-navy);
+  border-radius: 12px;
+  box-shadow: 0 5px 0 var(--kq-navy);
+}
+
+.pixel-box-soft {
+  background-color: var(--kq-cream-soft);
+  border: 2.5px solid var(--kq-navy);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 rgba(48, 48, 74, 0.22);
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 3px solid var(--kq-navy);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--kq-navy);
+  font-weight: 700;
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.12s ease;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--kq-navy);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--kq-navy);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.pixel-btn:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--kq-lavender-deep);
+  outline-offset: 2px;
+}
+
+.pixel-btn-sm {
+  border-width: 2.5px;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--kq-navy);
+}
+
+.pixel-btn-sm:hover:not(:disabled) {
+  box-shadow: 0 4px 0 var(--kq-navy);
+}
+
+.pixel-btn-sm:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--kq-navy);
+}
+
+.pixel-title-shadow {
+  text-shadow:
+    3px 3px 0 #30304a,
+    -2px -2px 0 #30304a,
+    2px -2px 0 #30304a,
+    -2px 2px 0 #30304a,
+    0 5px 0 #30304a;
+}
+
+.pixel-title-shadow-sm {
+  text-shadow:
+    2px 2px 0 #30304a,
+    -1.5px -1.5px 0 #30304a,
+    1.5px -1.5px 0 #30304a,
+    -1.5px 1.5px 0 #30304a,
+    0 3px 0 #30304a;
+}
+
+/* Custom subtle scrollbars */
+.kq-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.kq-scroll::-webkit-scrollbar-track {
+  background: rgba(48, 48, 74, 0.08);
+  border-radius: 8px;
+}
+.kq-scroll::-webkit-scrollbar-thumb {
+  background: rgba(48, 48, 74, 0.3);
+  border-radius: 8px;
+}
+
+@keyframes kq-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes kq-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes kq-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-kq-bob {
+  animation: kq-bob 2.2s ease-in-out infinite;
+}
+
+.animate-kq-pop {
+  animation: kq-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-kq-shake {
+  animation: kq-shake 0.32s ease-in-out;
+}
+
+.touch-action-none {
+  touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kq-bob,
+  .animate-kq-pop,
+  .animate-kq-shake {
+    animation: none !important;
+  }
+  .pixel-btn {
+    transition: none !important;
+  }
+}
